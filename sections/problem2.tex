@@ -1,0 +1,101 @@
+\section{Consumption CAPM}
+
+\subsection*{(a) Two-step GMM}
+Write $q_t=c_{t+1}/c_t$ and
+\[
+ u_t(\beta,\gamma)=\beta q_t^{-\gamma}R_{t+1}-1,
+ \qquad z_t=(1,q_{t-1},R_t,e_t)',
+ \qquad g_t(\theta)=z_tu_t(\theta),
+ \quad \theta=(\beta,\gamma)'.
+\]
+The four restrictions in the question are $E[g_t(\theta)]=0$.
+The workbook has 238 numeric rows and no header. Each row contains the
+forward consumption ratio and returns, so its preceding row supplies the
+three lagged instruments. Losing the first row leaves $n=237$ usable
+observations. The Treasury-bill series is used as the supplied gross real
+return; the equity-return instrument is used as supplied.
+
+Starting from $(\beta,\gamma)=(1,1)$, first minimize
+\[
+ Q_1(\theta)=\bar g(\theta)'\bar g(\theta),
+ \qquad \bar g(\theta)=\frac1n\sum_tg_t(\theta).
+\]
+The first-step estimate is approximately $(0.98483846,-5.90069489)'$.
+For the second step, form the covariance of the four moments,
+\[
+ \widehat S_0(\widehat\theta_1)
+ =\frac1n\sum_t
+ [g_t(\widehat\theta_1)-\bar g(\widehat\theta_1)]
+ [g_t(\widehat\theta_1)-\bar g(\widehat\theta_1)]',
+\]
+and minimize $Q_2(\theta)=\bar g(\theta)'
+\widehat S_0(\widehat\theta_1)^{-1}\bar g(\theta)$.
+This gives the HC0 estimates in Table~\ref{tab:ccapm}.
+
+\begin{table}[htbp]
+\centering
+\caption{CCAPM GMM estimates, $n=237$}
+\label{tab:ccapm}
+\input{results/ccapm_table}
+\end{table}
+
+Statsmodels GMM is run for two steps from $(1,1)$, using analytic
+derivatives, a common rescaling of all moments, and column-centered
+covariances; independent profiling verifies both minima.
+A literal unscaled call stops its first step near $\gamma=1$ and returns
+$(\widehat\beta,\widehat\gamma)=(0.99767816,0.72857750)$, so the table
+reports the accurately minimized estimates instead.
+
+The estimated discount factor is close to one. Estimated relative risk
+aversion is positive, about $0.52$, but its standard error is much larger
+than the estimate, so these moments give imprecise information about
+$\gamma$.
+
+\clearpage
+\subsection*{(b) Newey--West weighting with lag five}
+Let $\widetilde g_t=g_t-\bar g$ and define
+\[
+ \widehat\Gamma_j=\frac1n\sum_{t=j+1}^n
+       \widetilde g_t\widetilde g_{t-j}',
+ \qquad
+ \widehat S_5=\widehat\Gamma_0+
+ \sum_{j=1}^{5}\left(1-\frac j6\right)
+       (\widehat\Gamma_j+\widehat\Gamma_j').
+\]
+The Bartlett weights $1-j/6$ give the requested Newey--West-type
+HAC estimator. Keep the same identity-weighted first step, estimate
+$\widehat S_5$ at that estimate, and use
+$W=\widehat S_5(\widehat\theta_1)^{-1}$ for the second step.
+
+For either row of Table~\ref{tab:ccapm}, standard errors use the full
+GMM sandwich
+\[
+ \widehat{\operatorname{Var}}(\widehat\theta)
+ =\frac1n(D'WD)^{-1}D'W\widehat S(\widehat\theta)WD
+        (D'WD)^{-1},
+ \qquad
+ D=\left.\frac{\partial\bar g(\theta)}{\partial\theta'}
+          \right|_{\widehat\theta},
+\]
+where $\widehat S$ uses the matching HC0 or HAC method.
+This retains the first-step-based weight and estimates the moment
+covariance at the final estimate; the code checks the sandwich against
+statsmodels.
+
+The HAC estimates are $\widehat\beta=0.997402$ and
+$\widehat\gamma\approx0.5549$. Both remain close to the HC0 estimates;
+the standard errors increase modestly. Allowing five lags of serial
+dependence does not change the broad interpretation.
+
+\subsection*{(c) Testing the discount factor}
+Using the HAC estimate and its standard error, test
+$H_0:\beta=0.98$ against the two-sided alternative. The Wald statistics are
+\[
+ z=\frac{0.99740185-0.98}{0.00465784}=3.73604,
+ \qquad W=z^2=13.95797.
+\]
+Under the null, $z$ is asymptotically standard normal and
+$W$ is asymptotically $\chi^2_1$. The two-sided $p$-value is
+$0.00018694$. We reject $H_0$ at the $5\%$ significance level.
+The HAC-based $95\%$ confidence interval,
+$[0.988273,1.006531]$, excludes $0.98$.

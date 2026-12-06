@@ -1,0 +1,127 @@
+\section{Minimum wages and employment}
+
+For each restaurant, construct
+\[
+FTE_i=empft_i+nmgrs_i+\tfrac12emppt_i,\qquad
+FTE_{i2}=empft2_i+nmgrs2_i+\tfrac12emppt2_i.
+\]
+Managers are included as full-time employees. Drop a restaurant if any of
+the eight employment-component or starting-wage variables, before or after
+the change, is missing. This removes 59 of 410 restaurants and leaves the
+same balanced sample of 351 restaurants throughout: 66 in Pennsylvania
+(PA) and 285 in New Jersey (NJ). All employment effects below are in FTE
+employees per restaurant.
+
+\subsection*{(a) Differences in differences}
+Use NJ minus PA for the cross-state differences and after minus before
+for the time differences:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & PA & NJ & NJ minus PA \\
+\midrule
+Before & 23.7045 & 20.6782 & $-3.0263$ \\
+After & 21.8258 & 21.0763 & $-0.7494$ \\
+After minus before & $-1.8788$ & $0.3981$ & $2.2769$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Using unrounded means, the difference-in-differences estimate is
+\[
+\boxed{\widehat\tau_{DD}
+=(\overline{FTE}_{NJ,2}-\overline{FTE}_{NJ,1})
+ -(\overline{FTE}_{PA,2}-\overline{FTE}_{PA,1})
+=2.276858.}
+\]
+
+\subsection*{(b) Regression representation and interpretation}
+Let $NJ_i=1$ for New Jersey and $Post_t=1$ for the second survey.
+The coefficient $\tau$ in the saturated two-period regression
+\[
+FTE_{it}=a+bNJ_i+cPost_t+\tau(NJ_i Post_t)+u_{it}
+\]
+is exactly the DD in (a). Equivalently, first-difference the observations
+for each restaurant and estimate
+\[
+\widehat{\Delta FTE_i}=-1.878788+2.276858\,NJ_i.
+\]
+The usual OLS standard error of the DD coefficient in this change
+regression is $1.190436$; its heteroskedasticity-robust HC1 standard
+error is $1.450472$. The differenced observations are the 351 restaurants,
+rather than 702 independent restaurant-period observations.
+
+Under parallel untreated trends, no spillovers, and a comparable sample,
+the estimate attributes about 2.28 additional FTE employees per NJ
+restaurant to the minimum-wage increase, relative to PA. The positive
+point estimate remains imprecise.
+
+\clearpage
+\subsection*{(c) Chain and ownership controls}
+Adding three chain indicators (Burger King omitted) and company
+ownership as \emph{time-invariant level controls} in the pooled
+regression leaves the DD exactly $2.276858$. In this balanced panel,
+these controls have the same value before and after for each restaurant
+and cannot alter the cross-state difference in employment changes.
+
+If instead the controls enter the \emph{change regression}, equivalently
+interacted with $Post_t$ in levels, the estimate is $2.281507$ (usual SE
+$1.197044$). Its increase of $0.004649$ FTE is substantively negligible.
+
+\subsection*{(d) The initial wage gap}
+Following \href{https://davidcard.berkeley.edu/papers/njmin-aer.pdf}{Card and
+Krueger (1994), p.~779}, define the proportional wage increase needed
+to reach the new NJ minimum of \$5.05 per hour as
+\[
+gap_i=
+\begin{cases}
+(5.05-wagest_i)/wagest_i,&NJ_i=1,\ wagest_i<5.05,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+In particular, $gap_i=0$ for every PA restaurant, even if its starting
+wage was below \$5.05. Using $\Delta FTE_i$ as the employment change,
+OLS gives
+\[
+\widehat{\Delta FTE_i}=-1.477734+17.051577\,gap_i,
+\]
+with usual standard error $6.090131$ on the gap coefficient
+(HC1 SE $6.149891$).
+
+The NJ mean gap is $0.104560917$, giving
+\[
+\boxed{\overline{gap}_{NJ}\widehat\beta_{gap}
+=0.104560917\times17.051577=1.782929\text{ FTE}.}
+\]
+Since the PA mean gap is zero, this product is the model's predicted
+NJ--PA difference in employment changes. It is about $0.49$ FTE below
+the DD estimate $2.276858$, with the same positive sign. Equality is
+not required: the gap regression also uses wage variation within NJ and
+imposes a linear relationship between gap and employment changes.
+
+\subsection*{(e) A conditional state-effect test}
+Estimate
+\[
+\Delta FTE_i=a+\beta_{gap}gap_i+\delta NJ_i
++\sum_{j=2}^4\kappa_j\mathrm{I}\{chain_i=j\}+\omega own_i+v_i.
+\]
+The estimates of interest are
+\[
+\widehat\beta_{gap}=14.006868\quad(SE=7.433071),\qquad
+\widehat\delta=0.829375\quad(SE=1.419941),
+\]
+where these are the usual OLS standard errors. The two-sided test of
+$H_0:\delta=0$ has
+\[
+t=\frac{0.829375}{1.419941}=0.584091,
+\qquad df=351-7=344,\qquad p=0.559542.
+\]
+The 95\% confidence interval is $[-1.9635,3.6222]$, so we do not reject
+at 5\%. HC1 inference gives SE $1.607359$ and $p=0.606195$, with the
+same conclusion.
+
+This tests whether NJ has an additional employment change conditional
+on gap, chain and ownership. At zero gap, it compares unaffected NJ
+restaurants with PA counterparts; a nonzero state effect would question
+their comparability. Failure to reject does not establish parallel
+trends. This is not a test of no minimum-wage effect, since the gap
+coefficient remains unrestricted.

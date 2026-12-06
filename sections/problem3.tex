@@ -1,0 +1,42 @@
+\section{Correlated random effects and fixed effects}
+Let $d_{it}=x_{it}-\bar x_i$ and use the same $T$ observations for each unit's means and regressions.
+
+\subsection*{(a) Rewriting the GLS regression}
+Since $\tilde x_{it}=d_{it}+(1-\theta)\bar x_i$, the fitted value can be written as
+\[
+ \delta+\tilde x_{it}\beta+\bar x_i\rho
+   =\delta+d_{it}\beta+\bar x_i\lambda,
+ \qquad \lambda=\rho+(1-\theta)\beta.
+\]
+For every $(\beta,\lambda)$ the original coefficient is
+$\rho=\lambda-(1-\theta)\beta$. This one-to-one change of coefficients leaves the least-squares objective and its minimizing slope $\hat\beta$ unchanged.
+
+\subsection*{(b) Residualizing the regressor}
+Each unit's deviations sum to zero. Consequently,
+\[
+ \sum_{i,t} d_{it}=0,\qquad
+ \sum_{i,t}\bar x_i d_{it}
+   =\sum_i\bar x_i\sum_t d_{it}=0.
+\]
+The projection of $d_{it}$ on the intercept and $\bar x_i$ is zero, so its residual is $d_{it}$.
+
+\subsection*{(c) Cross-product with the outcome}
+Write $\tilde y_{it}=(y_{it}-\bar y_i)+(1-\theta)\bar y_i$. Multiplying by $d_{it}$ and summing gives
+\[
+ \sum_{i,t}\tilde y_{it}d_{it}
+   =\sum_{i,t}(y_{it}-\bar y_i)d_{it}
+     +(1-\theta)\sum_i\bar y_i\underbrace{\sum_t d_{it}}_{0}
+   =\sum_{i,t}(y_{it}-\bar y_i)d_{it}.
+\]
+
+\subsection*{(d) Equality of the two slope estimates}
+By Frisch--Waugh--Lovell, the coefficient of $d_{it}$ uses only its variation orthogonal to the other regressors. Part (b) shows that this is $d_{it}$ itself, and part (c) simplifies the numerator. Provided there is within-unit variation in $x$,
+\[
+ \boxed{\displaystyle
+ \hat\beta_{\mathrm{CRE}}
+   =\frac{\sum_{i,t}d_{it}\tilde y_{it}}{\sum_{i,t}d_{it}^2}
+   =\frac{\sum_{i,t}(x_{it}-\bar x_i)(y_{it}-\bar y_i)}
+           {\sum_{i,t}(x_{it}-\bar x_i)^2}
+   =\hat\beta_{\mathrm{FE}}.}
+\]
+The equality holds in the observed sample for any common quasi-demeaning coefficient $\theta$.

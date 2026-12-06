@@ -1,0 +1,185 @@
+\section{GMM and maximum likelihood}
+
+For the regular asymptotic calculations, assume $\mu\ne0$; when
+$\mu=0$, the normal distribution is degenerate and the covariance
+matrices below are singular. Write
+$\overline{y^2}=n^{-1}\sum_{i=1}^n y_i^2$.
+
+\subsection*{(a) Two moment conditions}
+Since $E[y_i]=\mu$ and $E[y_i^2]=\operatorname{Var}(y_i)+(E[y_i])^2
+=2\mu^2$, two valid conditions are
+\[
+E[g_i(\mu)]=0,\qquad
+g_i(\mu)=
+\begin{pmatrix}y_i-\mu\\y_i^2-2\mu^2\end{pmatrix}.
+\]
+
+\subsection*{(b) A GMM estimator using both conditions}
+Define
+\[
+\bar g_n(\mu)=
+\begin{pmatrix}\bar y-\mu\\\overline{y^2}-2\mu^2\end{pmatrix}.
+\]
+For example, identity-weighted GMM minimizes
+\[
+\widehat\mu_{I}
+=\operatorname*{arg\,min}_{\mu}
+\bar g_n(\mu)'\bar g_n(\mu)
+=\operatorname*{arg\,min}_{\mu}
+\left\{(\bar y-\mu)^2+(\overline{y^2}-2\mu^2)^2\right\}.
+\]
+Under the usual GMM regularity conditions it is consistent: the
+population criterion is zero only at the true mean.
+
+\subsection*{(c) Optimal weighting matrix and its estimation}
+For i.i.d. observations, the optimal weight is $W=S^{-1}$, where
+$S=E[g_i(\mu)g_i(\mu)']$ at the true parameter. Normality gives
+$E[y_i^3]=4\mu^3$ and $E[y_i^4]=10\mu^4$. Hence
+\[
+S(\mu)=
+\begin{pmatrix}
+\mu^2&2\mu^3\\
+2\mu^3&6\mu^4
+\end{pmatrix},\qquad
+\boxed{W(\mu)=
+\begin{pmatrix}
+3/\mu^2&-1/\mu^3\\
+-1/\mu^3&1/(2\mu^4)
+\end{pmatrix}.}
+\]
+One can use the consistent preliminary estimator $\widetilde\mu=\bar y$
+and either set $\widehat W=S(\widetilde\mu)^{-1}$ or form
+\[
+\widehat S=\frac1n\sum_{i=1}^n
+g_i(\widetilde\mu)g_i(\widetilde\mu)',\qquad
+\widehat W=\widehat S^{-1}.
+\]
+Minimizing $\bar g_n(\mu)'\widehat W\bar g_n(\mu)$ with this weight
+held fixed gives feasible optimal two-step GMM.
+
+\clearpage
+\subsection*{(d) Asymptotic variance and comparison with the mean and SD}
+The population moment derivative is
+\[
+D=E\!\left[\frac{\partial g_i(\mu)}{\partial\mu}\right]
+=\begin{pmatrix}-1\\-4\mu\end{pmatrix}.
+\]
+Thus
+\[
+D'S^{-1}D=\frac3{\mu^2},\qquad
+\boxed{\sqrt n(\widehat\mu_{\mathrm{GMM}}-\mu)
+\xrightarrow{d}N\!\left(0,\frac{\mu^2}{3}\right).}
+\]
+For the sample mean,
+\[
+\sqrt n(\widehat\mu_{\mathrm{OLS}}-\mu)
+\xrightarrow{d}N(0,\mu^2).
+\]
+For the sample variance defined in the question, normality gives
+\[
+\sqrt n(\widehat\sigma_{\mathrm{OLS}}^2-\mu^2)
+\xrightarrow{d}N(0,2\mu^4).
+\]
+The delta method therefore implies
+\[
+\sqrt n(\widehat\sigma_{\mathrm{OLS}}-|\mu|)
+\xrightarrow{d}N\!\left(0,\frac{\mu^2}{2}\right).
+\]
+Consequently, \emph{if $\mu>0$}, the three asymptotic variances asked
+for are $\mu^2/3$, $\mu^2$, and $\mu^2/2$, respectively. Optimal
+GMM is more efficient than either estimator used alone.
+
+For $\mu<0$, a standard deviation estimates $|\mu|$, so
+$\sqrt n(\widehat\sigma_{\mathrm{OLS}}-\mu)\to+\infty$ in
+probability. A signed estimator
+$\operatorname{sgn}(\bar y)\widehat\sigma_{\mathrm{OLS}}$ is
+consistent for either nonzero sign and has asymptotic variance
+$\mu^2/2$.
+
+\subsection*{(e) Normal maximum likelihood and efficiency}
+Up to a parameter-independent constant, the log density is
+\[
+\ell_i(\mu)=-\log|\mu|-\frac{(y_i-\mu)^2}{2\mu^2}.
+\]
+Its score and Fisher information are
+\[
+s_i(\mu)=-\frac1\mu+\frac{y_i^2}{\mu^3}-\frac{y_i}{\mu^2},
+\qquad
+\mathcal I(\mu)
+=-E\!\left[\frac{\partial s_i(\mu)}{\partial\mu}\right]
+=\frac3{\mu^2}.
+\]
+Therefore
+\[
+\boxed{\sqrt n(\widehat\mu_{\mathrm{ML}}-\mu)
+\xrightarrow{d}N\!\left(0,\frac{\mu^2}{3}\right).}
+\]
+Optimal GMM and ML have the same asymptotic variance because
+$s_i(\mu)=-g_{i1}(\mu)/\mu^2+g_{i2}(\mu)/\mu^3$:
+the two moments span the likelihood score.
+
+\clearpage
+\subsection*{(f) The discrete distribution}
+The first two moments remain $E[y_i]=\mu$ and $E[y_i^2]=2\mu^2$,
+so the same $g_i$ and $D$ apply. However, the higher moments change:
+\[
+E[y_i^3]=2\mu,\qquad E[y_i^4]=2\mu^2+2\mu.
+\]
+Consequently, the optimal weighting matrix is now the inverse of
+\[
+S_d(\mu)=
+\begin{pmatrix}
+\mu^2&2\mu-2\mu^3\\
+2\mu-2\mu^3&2\mu^2+2\mu-4\mu^4
+\end{pmatrix}.
+\]
+Estimate it by substitution of a consistent preliminary estimate or by
+the empirical covariance; the normal-model weight is no longer optimal.
+
+At the specified interior value $\mu=4/5$,
+\[
+S_d=
+\begin{pmatrix}16/25&72/125\\72/125&776/625\end{pmatrix},
+\qquad
+\boxed{W_d=S_d^{-1}
+=\frac1{904}\begin{pmatrix}2425&-1125\\-1125&1250\end{pmatrix}.}
+\]
+With $D=(-1,-16/5)'$, this yields
+\[
+D'W_dD=\frac{8025}{904},\qquad
+\boxed{V_{\mathrm{GMM},d}
+=\frac{904}{8025}\approx0.112648,}
+\]
+where $V_{\mathrm{GMM},d}$ is the variance of the limiting distribution
+of $\sqrt n(\widehat\mu_{\mathrm{GMM}}-\mu)$.
+
+For ML, use the correct discrete likelihood. If $p_j(\mu)$ denotes
+the probability of outcome $j$, its per-observation information is
+\[
+\mathcal I_d(\mu)=\sum_{j\in\{-1,0,1,2\}}
+\frac{[p_j'(\mu)]^2}{p_j(\mu)}.
+\]
+At $\mu=4/5$, the probabilities and their derivatives are
+\[
+\begin{array}{c|rrrr}
+j&-1&0&1&2\\ \hline
+p_j&8/75&3/25&16/25&2/15\\
+p_j'&14/15&-27/10&8/5&1/6
+\end{array}.
+\]
+Thus
+\[
+\mathcal I_d
+=\frac{49}{6}+\frac{243}{4}+4+\frac5{24}
+=\frac{585}{8},\qquad
+\boxed{V_{\mathrm{ML},d}=\mathcal I_d^{-1}
+=\frac8{585}\approx0.0136752.}
+\]
+Here ML is strictly more efficient than GMM based on these two
+moments: the variance ratio is
+$V_{\mathrm{GMM},d}/V_{\mathrm{ML},d}=4407/535\approx8.237$.
+The discrete likelihood score is not spanned by the two moments,
+which therefore omit information in the full likelihood.
+At the same mean $4/5$, the common normal
+ML/GMM variance was $16/75\approx0.213333$; equal means and
+variances alone do not determine estimator efficiency.
