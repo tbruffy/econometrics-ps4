@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Two-step CCAPM GMM: independent moments and Bartlett HAC(5).
 
-Run from any directory: python PS4/src/ccapm.py
+From the repository root, run
+    python src/ccapm.py
 """
 from pathlib import Path
 import json

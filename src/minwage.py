@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Reproduce Problem 4 using the supplied Card--Krueger restaurant data.
 
-Run from any working directory: python src/minwage.py
+From the repository root, run
+    python src/minwage.py
+
 All models use the same complete-case, balanced sample. Results are written
 under results/; the original data are read without alteration.
 """
