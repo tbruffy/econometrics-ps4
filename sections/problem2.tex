@@ -39,12 +39,12 @@ This gives the HC0 estimates in Table~\ref{tab:ccapm}.
 \input{results/ccapm_table}
 \end{table}
 
-Statsmodels GMM is run for two steps from $(1,1)$, using analytic
-derivatives, a common rescaling of all moments, and column-centered
-covariances; independent profiling verifies both minima.
-A literal unscaled call stops its first step near $\gamma=1$ and returns
-$(\widehat\beta,\widehat\gamma)=(0.99767816,0.72857750)$, so the table
-reports the accurately minimized estimates instead.
+With the moments on their original scale, the default statsmodels optimizer
+stops close to its starting value of $\gamma=1$ in the first step.
+Multiplying all four moments by the same constant makes the change in the
+objective easier to detect and leaves its minimum in the same place.
+Solving for $\beta$ at each candidate value of $\gamma$ gives the same
+estimates as the rescaled fit in Table~\ref{tab:ccapm}.
 
 The estimated discount factor is close to one. Estimated relative risk
 aversion is positive, about $0.52$, but its standard error is much larger
